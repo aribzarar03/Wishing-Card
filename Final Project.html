@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Card</title>
+
+<style>
+/* ================= GENERAL ================= */
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #ffe6ef, #f8cdda);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: "Georgia", serif;
+}
+
+/* ================= CARD ================= */
+.scene {
+    perspective: 1600px;
+}
+
+.card {
+    width: 340px;
+    height: 240px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.6s ease;
+    cursor: pointer;
+}
+
+.card.open {
+    transform: rotateY(-180deg);
+}
+
+/* ================= FACES ================= */
+.face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* FRONT */
+.front {
+    background:
+        linear-gradient(135deg, #f9c5d1, #f7b7c4),
+        repeating-radial-gradient(circle at top left,
+            rgba(255,215,0,0.4),
+            rgba(255,215,0,0.4) 4px,
+            transparent 6px,
+            transparent 12px);
+    color: #7a1c3d;
+    font-size: 26px;
+    font-weight: bold;
+    border: 4px solid gold;
+    text-align: center;
+}
+
+/* INSIDE */
+.inside {
+    background:
+        linear-gradient(135deg, #fff0f6, #ffe3ec);
+    transform: rotateY(180deg);
+    color: #5a0f2e;
+    border: 4px solid gold;
+    flex-direction: column;
+}
+
+.inside h1 {
+    margin: 0;
+    font-size: 30px;
+    color: #b8860b;
+}
+
+.inside p {
+    margin-top: 12px;
+    font-size: 20px;
+}
+
+/* ================= FLORAL DECOR ================= */
+.flower {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0.8;
+}
+
+.f1 { top: 10px; left: 10px; }
+.f2 { top: 10px; right: 10px; }
+.f3 { bottom: 10px; left: 10px; }
+.f4 { bottom: 10px; right: 10px; }
+
+/* ================= CONFETTI ================= */
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    background: gold;
+    top: -20px;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+    <div class="card" id="card">
+        <div class="face front">
+            🌸 Click to Open 🌸
+            <div class="flower f1">🌸</div>
+            <div class="flower f2">🌸</div>
+            <div class="flower f3">🌸</div>
+            <div class="flower f4">🌸</div>
+        </div>
+
+        <div class="face inside">
+            <h1>Happy Birthday</h1>
+            <p>🎉 Afraj 🎂</p>
+            <div class="flower f1">🌷</div>
+            <div class="flower f2">🌷</div>
+            <div class="flower f3">🌷</div>
+            <div class="flower f4">🌷</div>
+        </div>
+    </div>
+</div>
+
+<script>
+const card = document.getElementById("card");
+let opened = false;
+
+card.addEventListener("click", () => {
+    if (!opened) {
+        card.classList.add("open");
+        opened = true;
+        setTimeout(startConfetti, 700);
+    }
+});
+
+function startConfetti() {
+    for (let i = 0; i < 120; i++) {
+        const conf = document.createElement("div");
+        conf.className = "confetti";
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.background =
+            ["gold", "#ff69b4", "#ffc0cb", "#ffd700"]
+            [Math.floor(Math.random() * 4)];
+        conf.style.animationDuration = (2 + Math.random() * 2) + "s";
+        document.body.appendChild(conf);
+
+        setTimeout(() => conf.remove(), 4000);
+    }
+}
+</script>
+
+</body>
+</html>
